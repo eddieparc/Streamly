@@ -21,12 +21,5 @@ python manage.py migrate --noinput
 echo "Collecting static files..."
 python manage.py collectstatic --noinput --clear
 
-echo "Creating superuser..."
-python manage.py shell -c "
-from django.contrib.auth.models import User;
-User.objects.filter(username='admin').exists() or \
-User.objects.create_superuser('admin', 'admin@streamly.local', 'streamly123')
-" || echo "Superuser creation skipped or failed"
-
 echo "Starting application..."
 exec "$@"
